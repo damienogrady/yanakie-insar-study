@@ -14,8 +14,10 @@ import geopandas as gpd
 import h5py
 import matplotlib
 import matplotlib.dates
+import matplotlib.ticker
 
 matplotlib.use("Agg")
+import fig_style as st
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -30,9 +32,8 @@ OUT.mkdir(parents=True, exist_ok=True)
 AOI = [146.15, -38.97, 146.27, -38.79]
 CRS_TXT = "EPSG:7855 (GDA2020 / MGA zone 55)"
 TO7855 = Transformer.from_crs(4326, 7855, always_xy=True)
-plt.rcParams.update({"font.size": 8, "axes.titlesize": 8.5, "figure.dpi": 100})
-# Okabe-Ito colour-blind-safe cycle
-OI = {"blue": "#0072B2", "orange": "#E69F00", "vermillion": "#D55E00", "green": "#009E73"}
+st.apply()
+OI = st.OI  # Okabe-Ito colour-blind-safe cycle
 
 COMPS = [
     dict(
@@ -75,41 +76,56 @@ for c in COMPS:
     c["tag"] = "desc" if c["stack"].startswith("yanakie-desc") else "asc"
 
 
-def sign_stamp(c):  # noqa: D103
-    return (
-        "sign verified vs LiCSAR convention (desc o45 only)"
-        if c["tag"] == "desc"
-        else "SIGN UNVERIFIED (asc)"
-    )
-
-
-def decorate(ax, extent, scale_km=5.0):
-    """Axis labels (EPSG:7855, km), scale bar and north arrow."""
+def decorate(ax, extent, scale_km=5.0, bar=False):
+    """Equal-aspect km axes; scale bar and north arrow only when bar=True (first panel)."""
     x0, x1, y0, y1 = extent
     ax.set_xlim(x0, x1)
     ax.set_ylim(y0, y1)
     ax.set_aspect("equal")
-    ax.set_xlabel("Easting (km), " + CRS_TXT.split(" (")[0])
-    ax.set_ylabel("Northing (km)")
+    ax.xaxis.set_major_locator(matplotlib.ticker.MultipleLocator(5000))
+    ax.yaxis.set_major_locator(matplotlib.ticker.MultipleLocator(5000))
     ax.xaxis.set_major_formatter(lambda v, _: f"{v / 1000:.0f}")
     ax.yaxis.set_major_formatter(lambda v, _: f"{v / 1000:.0f}")
-    ax.tick_params(labelsize=7)
-    bx, by = x0 + 0.06 * (x1 - x0), y0 + 0.05 * (y1 - y0)
+    if not bar:
+        return
+    bx, by = x0 + 0.06 * (x1 - x0), y0 + 0.04 * (y1 - y0)
     ax.plot([bx, bx + scale_km * 1000], [by, by], color="k", lw=2.5, solid_capstyle="butt")
     ax.text(
-        bx + scale_km * 500, by + 0.015 * (y1 - y0), f"{scale_km:g} km", ha="center", fontsize=7
-    )
-    ax_ = x1 - 0.07 * (x1 - x0)
-    ay = y1 - 0.20 * (y1 - y0)
-    ax.annotate(
-        "N",
-        (ax_, ay + 0.12 * (y1 - y0)),
-        (ax_, ay),
+        bx + scale_km * 500,
+        by + 0.022 * (y1 - y0),
+        f"{scale_km:g} km",
         ha="center",
-        fontsize=8,
-        fontweight="bold",
-        arrowprops=dict(arrowstyle="-|>", color="k", lw=1.2),
+        fontsize=st.FS_NOTE,
     )
+    ax_ = x1 - 0.10 * (x1 - x0)
+    ax.annotate(
+        "",
+        (ax_, y1 - 0.09 * (y1 - y0)),
+        (ax_, y1 - 0.17 * (y1 - y0)),
+        arrowprops=dict(arrowstyle="-|>", color="k", lw=1.0),
+    )
+    ax.text(
+        ax_,
+        y1 - 0.025 * (y1 - y0),
+        "N",
+        ha="center",
+        va="top",
+        fontsize=st.FS_NOTE,
+        fontweight="bold",
+    )
+
+
+def date_axis(ax, span_years):  # noqa: D103
+    ax.xaxis.set_major_locator(
+        matplotlib.dates.AutoDateLocator(minticks=2, maxticks=3 if span_years >= 3 else 2)
+    )
+    ax.xaxis.set_major_formatter(
+        matplotlib.dates.DateFormatter("%Y" if span_years >= 3 else "%m/%y")
+    )
+
+
+def short(c):  # noqa: D103
+    return c["name"].replace(" o45", "").replace(" o126", "")
 
 
 def lonlat_grid(c):  # noqa: D103
@@ -129,8 +145,7 @@ def raster(path):  # noqa: D103
 
 
 def save(fig, name):  # noqa: D103
-    for ext in ("pdf", "png"):
-        fig.savefig(OUT / f"{name}.{ext}", dpi=300, bbox_inches="tight")
+    st.save(fig, OUT, name)
     plt.close(fig)
 
 
@@ -143,7 +158,7 @@ EXT = aoi_extent()
 nums = {}
 
 # ---------------- F2: usable fraction and mean coherence ----------------
-fig, axs = plt.subplots(2, 3, figsize=(10.5, 7.2), constrained_layout=True)
+fig, axs = plt.subplots(2, 3, figsize=(st.W, 6.4), sharex=True, sharey=True, layout="constrained")
 for j, c in enumerate(COMPS):
     with h5py.File(c["cd"] / "ifgramStack.h5") as f:
         keep = f["dropIfgram"][:]
@@ -158,7 +173,7 @@ for j, c in enumerate(COMPS):
     for i, (a, _nm, cm, lim, lab) in enumerate(
         [
             (frac, "frac", "viridis", (0, 1), "usable fraction of pairs"),
-            (mcoh, "coh", "cividis", (0, 1), "mean coherence (valid pairs)"),
+            (mcoh, "coh", "cividis", (0, 1), "mean coherence"),
         ]
     ):
         ax = axs[i, j]
@@ -172,23 +187,19 @@ for j, c in enumerate(COMPS):
             shading="nearest",
             rasterized=True,
         )
-        decorate(ax, EXT)
-        fig.colorbar(pm, ax=ax, shrink=0.8, label=lab)
-        if i == 0:
-            ax.set_title(
-                f"{c['name']}, {c['period']} ({int(keep.sum())} pairs, {c['n_dates']} dates)\n"
-                f"AOI-grid coverage fraction (S6) = {c['cov']:.3f}",
-                fontsize=8,
-            )
+        decorate(ax, EXT, bar=(i == 0 and j == 0))
+        st.panel_title(
+            ax, "abcdef"[i * 3 + j], f"{c['name'].replace(' o45', '').replace(' o126', '')}"
+        )
+        if j == 2:
+            fig.colorbar(pm, ax=axs[i, :], shrink=0.8, aspect=25, label=lab)
     nums[c["key"]] = dict(
         n_pairs=int(keep.sum()),
         coverage=c["cov"],
         s7_coverage_bbox=c["g7"]["coverage_fraction_of_bbox"],
     )
-fig.suptitle(
-    f"F2  Usable fraction of unwrapped pairs and mean coherence per pixel (AOI {AOI}, {CRS_TXT})",
-    fontsize=9,
-)
+fig.supxlabel("Easting (km, EPSG:7855)", fontsize=st.FS_LABEL)
+fig.supylabel("Northing (km)", fontsize=st.FS_LABEL)
 save(fig, "F2_coverage_coherence")
 
 # ---------------- F3 / F4: velocity and e-hat on the Etherington grid ----------------
@@ -200,46 +211,36 @@ lim_desc = float(np.percentile(np.abs(desc_vals), 98))
 lim_by = {"desc_c0": lim_desc, "desc_c1": lim_desc}
 a_asc = rast["asc_c0"][0][0]
 lim_by["asc_c0"] = float(np.percentile(np.abs(a_asc[np.isfinite(a_asc)]), 98))
-fig, axs = plt.subplots(1, 3, figsize=(11, 4.6), constrained_layout=True)
-for ax, c in zip(axs, COMPS, strict=True):
+fig, axs = plt.subplots(1, 3, figsize=(st.W, 4.3), sharex=True, sharey=True, layout="constrained")
+for k, (ax, c) in enumerate(zip(axs, COMPS, strict=True)):
     arr, desc, ext = rast[c["key"]]
     v = np.ma.masked_invalid(arr[0])
     lim = lim_by[c["key"]]
     im = ax.imshow(
         v, extent=ext, cmap="RdBu_r", norm=TwoSlopeNorm(0, -lim, lim), interpolation="nearest"
     )
-    decorate(ax, EXT)
+    decorate(ax, EXT, bar=(k == 0))
     fig.colorbar(
-        im, ax=ax, shrink=0.8, extend="both", label="LOS velocity (mm/yr), + toward satellite"
+        im,
+        ax=ax,
+        location="bottom",
+        shrink=0.95,
+        aspect=14,
+        pad=0.02,
+        extend="both",
+        label="LOS velocity (mm/yr)",
     )
-    ax.set_title(
-        f"{c['name']}  {c['period']}\n{c['g7']['n_cells_valid']}/{c['g7']['n_cells']} grid cells, "
-        f"{c['g7']['n_points']} points\ncolour range +/-{lim:.1f} mm/yr (98th pct |v|)",
-        fontsize=8,
-    )
-    ax.text(
-        0.5,
-        0.09,
-        sign_stamp(c),
-        transform=ax.transAxes,
-        ha="center",
-        va="bottom",
-        fontsize=7,
-        color="#a00000" if c["tag"] == "asc" else "k",
-        bbox=dict(fc="white", ec="none", alpha=0.8, pad=1.5),
-    )
-fig.suptitle(
-    "F3  LOS velocity (nearest-neighbour grid, 100 m cells), relative to the reference pixel; "
-    "partial coverage; same colour scale for the two desc panels",
-    fontsize=9,
-)
+    st.panel_title(ax, "abc"[k], f"{short(c)}\n{c['first']} to {c['last']}")
+fig.supxlabel("Easting (km, EPSG:7855)", fontsize=st.FS_LABEL)
+fig.supylabel("Northing (km)", fontsize=st.FS_LABEL)
 save(fig, "F3_velocity_grids")
 nums["F3_desc_colour_limit_mm_yr"] = lim_desc
 nums["F3_asc_colour_limit_mm_yr"] = lim_by["asc_c0"]
 
 emax = max(float(np.nanpercentile(rast[c["key"]][0][1], 98)) for c in COMPS)
-fig, axs = plt.subplots(1, 3, figsize=(11, 4.6), constrained_layout=True)
-for ax, c in zip(axs, COMPS, strict=True):
+fig, axs = plt.subplots(1, 3, figsize=(st.W, 4.5), sharex=True, sharey=True, layout="constrained")
+fig.get_layout_engine().set(rect=(0, 0, 1, 0.95))
+for k, (ax, c) in enumerate(zip(axs, COMPS, strict=True)):
     arr, desc, ext = rast[c["key"]]
     im = ax.imshow(
         np.ma.masked_invalid(arr[1]),
@@ -249,20 +250,24 @@ for ax, c in zip(axs, COMPS, strict=True):
         vmax=emax,
         interpolation="nearest",
     )
-    decorate(ax, EXT)
+    decorate(ax, EXT, bar=(k == 0))
     fig.colorbar(
-        im, ax=ax, shrink=0.8, extend="max", label="interpolation expected |error| ê (mm/yr)"
+        im,
+        ax=ax,
+        location="bottom",
+        shrink=0.95,
+        aspect=14,
+        pad=0.02,
+        extend="max",
+        label="ê (mm/yr)",
     )
     med = float(np.nanmedian(arr[1]))
-    ax.set_title(
-        f"{c['name']}  {c['period']}\nmedian ê over valid cells = {med:.2f} mm/yr", fontsize=8
+    st.panel_title(
+        ax, "abc"[k], f"{short(c)}\n{c['first']} to {c['last']}\nmedian ê {med:.2f} mm/yr"
     )
     nums.setdefault("F4_median_ehat_mm_yr", {})[c["key"]] = med
-fig.suptitle(
-    "F4  Interpolation expected |error| (ê, cross-validation error-distance), companion to F3; "
-    "not a combined uncertainty, not a sigma",
-    fontsize=9,
-)
+fig.supxlabel("Easting (km, EPSG:7855)", fontsize=st.FS_LABEL)
+fig.supylabel("Northing (km)", fontsize=st.FS_LABEL)
 save(fig, "F4_ehat_fields")
 
 # ---------------- F5: time-series exemplars ----------------
@@ -287,11 +292,11 @@ for c in COMPS:
             target = np.quantile(pool.absv, qv)
             chosen.append(pool.iloc[(pool.absv - target).abs().argmin()].point_id)
     fig, axs = plt.subplots(
-        len(QV), len(QC), figsize=(10.5, 6.2), sharex=True, constrained_layout=True
+        len(QV), len(QC), figsize=(st.W, 3.6), sharex=True, layout="constrained"
     )
     info = []
-    for ax, pid, (qv, qc) in zip(
-        axs.ravel(), chosen, [(a, b) for a in QV for b in QC], strict=True
+    for n, (ax, pid, (qv, qc)) in enumerate(
+        zip(axs.ravel(), chosen, [(a, b) for a in QV for b in QC], strict=True)
     ):
         p = pts[pts.point_id == pid].iloc[0]
         g = ts[ts.point_id == pid].sort_values("datetime_utc")
@@ -302,36 +307,13 @@ for c in COMPS:
         model = fit["trend"] + fit["seasonal"]
         sig = float(g.displacement_sigma_mm.iloc[0])
         dt_ = pd.to_datetime(g.datetime_utc)
-        ax.scatter(
-            dt_, yv, s=7, color=OI["blue"], zorder=3, label="epoch displacement (S5-corrected)"
-        )
-        ax.errorbar(
-            dt_,
-            yv,
-            yerr=sig,
-            fmt="none",
-            ecolor="0.7",
-            elinewidth=0.5,
-            zorder=2,
-            label="±σ per point (residual scatter about fit, not propagated)",
-        )
-        ax.plot(
-            dt_,
-            model,
-            color=OI["vermillion"],
-            lw=1.4,
-            zorder=4,
-            label=f"LOESS (frac {frac})" + (f" + {cpy} cpy annual" if cpy else " (trend only)"),
-        )
-        ax.set_title(
-            f"{pid}\ntcoh {p.tcoh:.2f} (q{qc:.2f}), v {p.velocity_mm_yr:+.1f} mm/yr "
-            f"(|v| q{qv:.2f})",
-            fontsize=7,
-        )
-        ax.tick_params(labelsize=6.5)
-        ax.xaxis.set_major_locator(matplotlib.dates.YearLocator())
-        ax.xaxis.set_major_formatter(matplotlib.dates.DateFormatter("%Y"))
-        ax.set_ylabel("LOS displacement (mm)")
+        ax.errorbar(dt_, yv, yerr=sig, fmt="none", ecolor="0.7", elinewidth=0.5, zorder=2)
+        ax.scatter(dt_, yv, s=6, color=OI["blue"], zorder=3, lw=0)
+        ax.plot(dt_, model, color=OI["vermillion"], lw=1.2, zorder=4)
+        st.panel_title(ax, "abcdef"[n], f"tcoh {p.tcoh:.2f}\nv {p.velocity_mm_yr:+.1f} mm/yr")
+        date_axis(ax, c["span_days"] / 365.25)
+        if n % len(QC) == 0:
+            ax.set_ylabel("LOS displacement (mm)")
         info.append(
             dict(
                 point_id=pid,
@@ -342,26 +324,32 @@ for c in COMPS:
                 q_absv=qv,
             )
         )
-    h, lab = axs.ravel()[0].get_legend_handles_labels()
+    from matplotlib.lines import Line2D
+
     fig.legend(
-        h[:1] + h[2:],
-        [lab[0]] + lab[2:],
+        handles=[
+            Line2D([], [], marker="o", ls="", color=OI["blue"], ms=4, label="epoch displacement"),
+            Line2D([], [], color="0.7", lw=2, label="±σ per point"),
+            Line2D(
+                [],
+                [],
+                color=OI["vermillion"],
+                lw=1.2,
+                label="LOESS" + (" + annual" if cpy else ""),
+            ),
+        ],
         loc="outside lower center",
-        ncol=2,
-        fontsize=7,
+        ncol=3,
         frameon=False,
-    )
-    fig.suptitle(
-        f"F5  Time-series exemplars, {c['name']} {c['period']}; {sign_stamp(c)}; relative to "
-        "reference pixel/date; grey bars = per-point residual scatter",
-        fontsize=8.5,
+        columnspacing=1.0,
+        handletextpad=0.4,
     )
     save(fig, f"F5_timeseries_{c['key']}")
     exemplars[c["key"]] = dict(cpy=cpy, frac=frac, points=info)
 nums["F5_exemplars"] = exemplars
 
 # ---------------- F6: ERA5 diagnostic ----------------
-fig, axs = plt.subplots(2, 3, figsize=(10.5, 7.2), constrained_layout=True)
+fig, axs = plt.subplots(2, 3, figsize=(st.W, 6.0), layout="constrained")
 for j, c in enumerate(COMPS):
     with h5py.File(c["cd"] / "timeseries.h5") as f:
         u = f["timeseries"][:].astype("float64") * 1000
@@ -376,50 +364,50 @@ for j, c in enumerate(COMPS):
     pm = ax.pcolormesh(
         x, y, np.ma.masked_invalid(prms), cmap="cividis", shading="nearest", rasterized=True
     )
-    decorate(ax, EXT)
-    fig.colorbar(pm, ax=ax, shrink=0.8, label="temporal RMS of (corrected - uncorrected) (mm)")
-    st = c["s5"]["stats"]
-    ax.set_title(
-        f"{c['name']}  {c['period']}\ndelta RMS = {st['delta_rms_mm']:.2f} mm "
-        f"({st['n_px']} px, tcoh>={c['s5']['tcoh_mask_min']})",
-        fontsize=8,
+    decorate(ax, EXT, bar=(j == 0))
+    cb = fig.colorbar(
+        pm, ax=ax, location="bottom", shrink=0.95, aspect=14, pad=0.02, label="ERA5 delta RMS (mm)"
     )
+    cb.ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(3))
+    s5s = c["s5"]["stats"]
+    st.panel_title(
+        ax,
+        "abc"[j],
+        f"{short(c)}\n{c['first']} to {c['last']}\ndelta RMS {s5s['delta_rms_mm']:.2f} mm",
+    )
+    if j == 0:
+        ax.set_ylabel("Northing (km)")
+        ax.set_xlabel("Easting (km, EPSG:7855)")
     ax = axs[1, j]
     when = pd.to_datetime(dts)
-    ax.plot(
-        when,
-        np.nanstd(u, axis=(1, 2)),
-        color=OI["blue"],
-        lw=1.2,
-        label="uncorrected: spatial std per epoch",
-    )
-    ax.plot(
-        when,
-        np.nanstd(d, axis=(1, 2)),
-        color=OI["vermillion"],
-        lw=1.2,
-        label="ERA5 delta: spatial std per epoch",
-    )
-    ax.set_ylabel("spatial std (mm)")
-    ax.xaxis.set_major_locator(matplotlib.dates.YearLocator())
-    ax.xaxis.set_major_formatter(matplotlib.dates.DateFormatter("%Y"))
-    ax.tick_params(labelsize=7)
-    ax.legend(fontsize=6.5, frameon=False)
-    ax.set_title(
-        f"median: uncorrected {st['uncorrected_spatial_std_median_mm']:.2f} mm, "
-        f"delta {st['delta_spatial_std_median_mm']:.2f} mm",
-        fontsize=8,
+    ax.plot(when, np.nanstd(u, axis=(1, 2)), color=OI["blue"], lw=1.0)
+    ax.plot(when, np.nanstd(d, axis=(1, 2)), color=OI["vermillion"], lw=1.0)
+    if j == 0:
+        ax.set_ylabel("spatial std (mm)")
+    date_axis(ax, c["span_days"] / 365.25)
+    st.panel_title(
+        ax,
+        "def"[j],
+        "median std (mm):\n"
+        f"{s5s['uncorrected_spatial_std_median_mm']:.2f} blue, "
+        f"{s5s['delta_spatial_std_median_mm']:.2f} red",
     )
     nums.setdefault("F6", {})[c["key"]] = dict(
-        delta_rms_mm=st["delta_rms_mm"],
+        delta_rms_mm=s5s["delta_rms_mm"],
         hour_utc=c["s5"]["hour_utc_used"],
         pyaps3=c["s5"]["pyaps3_version"],
         mintpy=c["s5"]["mintpy_version"],
     )
-fig.suptitle(
-    "F6  ERA5 tropospheric correction diagnostic (pyaps3 ERA5, single ERA5 hour per epoch "
-    "at the acquisition hour, Copernicus DSM heights); gate stays on the uncorrected series",
-    fontsize=8.5,
+from matplotlib.lines import Line2D  # noqa: E402
+
+fig.legend(
+    handles=[
+        Line2D([], [], color=OI["blue"], lw=1.2, label="uncorrected series"),
+        Line2D([], [], color=OI["vermillion"], lw=1.2, label="ERA5 delta"),
+    ],
+    loc="outside lower center",
+    ncol=2,
+    frameon=False,
 )
 save(fig, "F6_era5_diagnostic")
 (OUT / "figure_numbers.json").write_text(json.dumps(nums, indent=1, default=str))

@@ -14,6 +14,7 @@ import geopandas as gpd
 import matplotlib
 
 matplotlib.use("Agg")
+import fig_style as st
 import matplotlib.pyplot as plt
 import numpy as np
 import rasterio
@@ -26,7 +27,7 @@ V, LAND, OUT, GNSS = (Path(a) for a in sys.argv[1:5])
 REPO = Path(__file__).resolve().parents[1]
 AOI = [146.15, -38.97, 146.27, -38.79]
 OI = {"blue": "#0072B2", "orange": "#E69F00", "vermillion": "#D55E00", "green": "#009E73"}
-plt.rcParams.update({"font.size": 8})
+st.apply()
 ctx = json.loads((REPO / "data/f1_context.json").read_text())
 places = ctx["places"]["items"]
 
@@ -54,7 +55,6 @@ def graticule(ax, step):
     ax.grid(color="0.6", lw=0.3, ls=":")
     ax.xaxis.set_major_formatter(lambda v, _: f"{v:.2f}°E" if step < 1 else f"{v:g}°E")
     ax.yaxis.set_major_formatter(lambda v, _: f"{-v:.2f}°S" if step < 1 else f"{-v:g}°S")
-    ax.tick_params(labelsize=7)
 
 
 def north_scale(ax, km):
@@ -65,7 +65,14 @@ def north_scale(ax, km):
     dx = km / (111.32 * np.cos(np.radians(lat)))
     bx, by = x0 + 0.05 * (x1 - x0), y0 + 0.05 * (y1 - y0)
     ax.plot([bx, bx + dx], [by, by], "k", lw=2.5, solid_capstyle="butt", zorder=9)
-    ax.text(bx + dx / 2, by + 0.015 * (y1 - y0), f"{km:g} km", ha="center", fontsize=7, zorder=9)
+    ax.text(
+        bx + dx / 2,
+        by + 0.015 * (y1 - y0),
+        f"{km:g} km",
+        ha="center",
+        fontsize=st.FS_NOTE,
+        zorder=9,
+    )
     ax_ = x1 - 0.07 * (x1 - x0)
     ay = y1 - 0.2 * (y1 - y0)
     ax.annotate(
@@ -73,7 +80,7 @@ def north_scale(ax, km):
         (ax_, ay + 0.12 * (y1 - y0)),
         (ax_, ay),
         ha="center",
-        fontsize=8,
+        fontsize=st.FS_NOTE,
         fontweight="bold",
         arrowprops={"arrowstyle": "-|>", "color": "k", "lw": 1.2},
         zorder=9,
@@ -129,11 +136,11 @@ def burst_poly(bid):
     return list(shape(ctx["bursts"][bid]["GeoFootprint"]).exterior.coords)
 
 
-fig = plt.figure(figsize=(11, 7), constrained_layout=True)
-gs = fig.add_gridspec(2, 3, width_ratios=[1, 1.5, 1.1], height_ratios=[1, 1])
+fig = plt.figure(figsize=(st.W, 5.6), layout="constrained")
+gs = fig.add_gridspec(2, 2, width_ratios=[1.3, 1], height_ratios=[1, 1.1])
 axa = fig.add_subplot(gs[0, 0])
-axb = fig.add_subplot(gs[:, 1])
-axc = fig.add_subplot(gs[:, 2])
+axb = fig.add_subplot(gs[1, 0])
+axc = fig.add_subplot(gs[:, 1])
 
 # (a) south-eastern Australia
 W, S, E, N = 140.5, -44.0, 154.0, -33.5
@@ -146,8 +153,10 @@ axa.add_patch(
     Rectangle((bW, bS), bE - bW, bN - bS, fill=False, ec=OI["vermillion"], lw=1.5, zorder=5)
 )
 graticule(axa, 4)
+axa.set_xlabel("")
+axa.set_ylabel("")
 north_scale(axa, 300)
-axa.set_title("(a) South-eastern Australia", fontsize=8.5)
+st.panel_title(axa, "a", "SE Australia")
 
 # (b) regional map
 draw_land(axb, bW, bS, bE, bN)
@@ -159,11 +168,8 @@ for bid, col in (("95822", OI["blue"]), ("270396", OI["orange"])):
     axb.add_patch(
         MplPoly(burst_poly(bid), closed=True, fc=col, alpha=0.18, ec=col, lw=1.2, zorder=3)
     )
-    lab = (
-        f"{b['OrbitDirection'].lower()[:3]} o{b['RelativeOrbitNumber']} "
-        f"{b['SwathIdentifier']} burst {b['BurstId']}"
-    )
-    axb.plot([], [], color=col, lw=1.5, label=f"S1 {lab} footprint")
+    lab = f"{b['OrbitDirection'].lower()[:3]} o{b['RelativeOrbitNumber']} {b['SwathIdentifier']}"
+    axb.plot([], [], color=col, lw=1.5, label=lab)
 axb.add_patch(
     Rectangle(
         (AOI[0], AOI[1]),
@@ -175,14 +181,14 @@ axb.add_patch(
         zorder=6,
     )
 )
-axb.plot([], [], color=OI["vermillion"], lw=1.6, label="Study AOI (Area E)")
+axb.plot([], [], color=OI["vermillion"], lw=1.6, label="Study AOI")
 for name, p in places.items():
     if name == "Wilsons Promontory":
         axb.text(
             p["lon"],
             p["lat"] - 0.02,
             "Wilsons\nPromontory",
-            fontsize=7,
+            fontsize=st.FS_NOTE,
             style="italic",
             ha="center",
             va="top",
@@ -190,7 +196,15 @@ for name, p in places.items():
         )
         continue
     axb.plot(p["lon"], p["lat"], "o", ms=3.5, color="k", zorder=7)
-    axb.text(p["lon"] + 0.02, p["lat"] + 0.015, name, fontsize=7.5, zorder=7)
+    left = name in ("Fish Creek", "Sale")
+    axb.text(
+        p["lon"] + (-0.03 if left else 0.03),
+        p["lat"] + (-0.04 if name == "Fish Creek" else 0.015),
+        name,
+        fontsize=st.FS_NOTE,
+        ha="right" if left else "left",
+        zorder=7,
+    )
 axb.plot(
     [g[0] for g in gnss.values()],
     [g[1] for g in gnss.values()],
@@ -200,19 +214,26 @@ axb.plot(
     mec="k",
     mew=0.4,
     zorder=8,
-    label="GNSS YNKI, YANK (NGL)",
+    label="GNSS",
 )
-axb.legend(loc="upper left", fontsize=6.5, frameon=True, framealpha=0.9)
-graticule(axb, 0.25)
+axb.legend(
+    loc="upper left",
+    fontsize=st.FS_LEGEND,
+    frameon=True,
+    framealpha=0.9,
+    borderpad=0.3,
+    labelspacing=0.3,
+)
+graticule(axb, 0.5)
 north_scale(axb, 20)
-axb.set_title("(b) South Gippsland / Wilsons Promontory", fontsize=8.5)
+st.panel_title(axb, "b", "South Gippsland")
 
 # (c) enlarged AOI with F3 valid-cell outlines
 pad = 0.01
 cW, cS, cE, cN = AOI[0] - pad, AOI[1] - pad, AOI[2] + pad, AOI[3] + pad
 draw_land(axc, cW, cS, cE, cN)
 axc.set_xlim(cW, cE)
-axc.set_ylim(cS, cN + 0.03)  # headroom so the legend sits clear of the outlines
+axc.set_ylim(cS, cN + 0.05)  # headroom so the legend sits clear of the outlines
 axc.set_aspect(1 / np.cos(np.radians(38.88)))
 GR = [
     ("desc o45 c0", "desc_o45_merged__yanakie-desc-o45__comp0", OI["blue"], "-"),
@@ -229,30 +250,30 @@ for nm, d, col, ls in GR:
     xs = tf.c + tf.a * (np.arange(ds.width) + 0.5)
     ys = tf.f + tf.e * (np.arange(ds.height) + 0.5)
     axc.contour(xs, ys, m, levels=[0.5], colors=[col], linestyles=[ls], linewidths=1.2, zorder=4)
-    axc.plot([], [], color=col, ls=ls, lw=1.2, label=f"{nm} valid-cell outline (F3)")
+    axc.plot([], [], color=col, ls=ls, lw=1.2, label=nm)
 for code, (lo, la) in gnss.items():
     axc.plot(lo, la, "^", ms=6, color=OI["green"], mec="k", mew=0.4, zorder=8)
     axc.text(
         lo + (0.004 if code == "YNKI" else -0.004),
         la - 0.012,
         code,
-        fontsize=7,
+        fontsize=st.FS_NOTE,
         ha="left" if code == "YNKI" else "right",
         zorder=8,
     )
 axc.plot([], [], "^", color=OI["green"], mec="k", mew=0.4, label="GNSS station")
-axc.legend(loc="upper left", fontsize=6, frameon=True, framealpha=0.9)
+axc.legend(
+    loc="upper left",
+    fontsize=st.FS_LEGEND,
+    frameon=True,
+    framealpha=0.9,
+    borderpad=0.3,
+    labelspacing=0.3,
+)
 graticule(axc, 0.05)
 north_scale(axc, 5)
-axc.set_title("(c) Study AOI (Area E)", fontsize=8.5)
-fig.suptitle(
-    f"F1  Location of the study area; plate carrée, EPSG:4326. AOI [{AOI[0]}, {AOI[1]}, {AOI[2]}, "
-    f"{AOI[3]}]. Basemaps: (a) Natural Earth 10m (public domain); "
-    "(b,c) OpenStreetMap coastline (ODbL)",
-    fontsize=8.5,
-)
-for ext in ("pdf", "png"):
-    fig.savefig(OUT / f"F1_key_map.{ext}", dpi=300, bbox_inches="tight")
+st.panel_title(axc, "c", "Study AOI")
+st.save(fig, OUT, "F1_key_map")
 (OUT / "f1_numbers.json").write_text(
     json.dumps(
         {"gnss_lonlat": gnss, "places": places, "aoi": AOI, "valid_cells_4326": cover}, indent=1

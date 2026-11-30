@@ -2,7 +2,8 @@
 
 Derived data for the Yanakie (Gippsland, Victoria) Sentinel-1 InSAR study (Advances in Space Research submission).
 Licence: **CC-BY 4.0**. Companion code (MIT): `yanakie-insar-study` (github.com/damienogrady/yanakie-insar-study).
-DOI: [DOI-TO-BE-ASSIGNED-BY-ZENODO]
+DOI: 10.5281/zenodo.24670297
+Code archive (Zenodo concept DOI, always the latest version): 10.5281/zenodo.24669187. Companion library `insar-geodesy-core` v0.1.0: 10.5281/zenodo.24669104.
 
 ## Contents
 `MANIFEST.csv` lists every file with description, provenance, size in bytes and sha256.
@@ -10,7 +11,7 @@ DOI: [DOI-TO-BE-ASSIGNED-BY-ZENODO]
 - `v2/postproc/` : pair catalogue (504 rows; job-ID columns emptied), per-pair QA records, descending merge provenance.
 - `v2/s6/` : gated per-point velocities (`points.geoparquet`) and time series (`timeseries.parquet`) per stack/component.
 - `v2/s7/` : 6-band velocity/error grids (EPSG:7855 and EPSG:4326) and manifest.
-- `figures/` : paper figures (PDF + 300 dpi PNG), numbers JSONs, `FIGURES.md` (captions, sources, caveats).
+- `figures/` : paper figures, final restyled versions (vector PDF + 300 dpi PNG), numbers JSONs, `FIGURES.md` (captions, sources, caveats).
 - `gnss/` : four NGL `.tenv3` series used for the sign check (see Acknowledgements).
 - `intermediates/` : small OUTPUT files of the unwrap tests (`c1_unwrap_test/`, `c0_asc_unwrap_test/`: JSON and
   `.npy` baseline velocity arrays). They are provided for comparison; they are not inputs to any script.

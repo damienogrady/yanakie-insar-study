@@ -49,7 +49,7 @@ XML, and a CDS key (`~/.cdsapirc`) for ERA5. Credentials are read from the envir
 ## Reproducing figures and numbers
 
 Scripts take their inputs as arguments (see each script's header). Inputs are the derived-data package
-(Zenodo, DOI to be added) unpacked to a directory providing `v2/s6`, `v2/s7`, `v2/postproc`.
+(Zenodo, doi:10.5281/zenodo.24670297) unpacked to a directory providing `v2/s6`, `v2/s7`, `v2/postproc`.
 
 | Item | Script | Main inputs | Reruns from the data package alone? |
 |---|---|---|---|
@@ -64,7 +64,7 @@ Scripts take their inputs as arguments (see each script's header). Inputs are th
 | Band-order check | `scripts/band_order_check.py` | raw GeoTIFFs | No |
 | LiCSAR sign check | `scripts/licsar_sign_check.py`, `licsar_ts_check.py` | LiCSAR products | No |
 
-Items answering "No" reproduced exactly with the author's full local inputs (except where
+Figure scripts use the shared `scripts/fig_style.py` (ASR journal styling; v1.0.1). Items answering "No" reproduced exactly with the author's full local inputs (except where
 `docs/REPRODUCIBILITY-GAPS.md` says otherwise); archived outputs are in the data package.
 
 ## Licence and attribution

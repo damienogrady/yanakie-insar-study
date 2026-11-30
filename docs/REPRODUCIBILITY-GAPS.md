@@ -1,6 +1,6 @@
 # Reproducibility status (what reruns, what does not)
 
-Tested 30 Nov 2026 on Linux, Python 3.11, in a fresh clone + fresh venv (`uv sync --frozen --extra sbas`), with the
+v1.0.1 adds the restyled figure scripts (`fig_style.py`); numbers are unchanged (verified by the figure restyle work); the data package ships the restyled figures. Tested 30 Nov 2026 on Linux, Python 3.11, in a fresh clone + fresh venv (`uv sync --frozen --extra sbas`), with the
 derived-data package unpacked. Numbers compared with the archived JSONs (relative tolerance 1e-9).
 
 ## Reproduced from the derived-data package alone

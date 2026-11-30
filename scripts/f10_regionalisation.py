@@ -19,6 +19,7 @@ from pathlib import Path
 
 import h5py
 import matplotlib
+import matplotlib.ticker
 import numpy as np
 import rasterio
 from matplotlib.colors import ListedColormap, TwoSlopeNorm
@@ -26,6 +27,7 @@ from pyproj import Transformer
 from scipy import ndimage
 
 matplotlib.use("Agg")
+import fig_style as st  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
 from yanakie.postproc import grid as g  # noqa: E402
@@ -436,7 +438,13 @@ lim = float(
     )
 )
 ext = (XMIN, XMIN + NC * CELL, YMIN, YMIN + NR * CELL)
-fig, axs = plt.subplots(1, 3, figsize=(12, 5.4), constrained_layout=True)
+st.apply()
+fig = plt.figure(figsize=(st.W, 4.5), layout="constrained")
+gs = fig.add_gridspec(2, 3, height_ratios=[1, 0.12])
+axs = [fig.add_subplot(gs[0, 0])]
+axs += [fig.add_subplot(gs[0, k], sharex=axs[0], sharey=axs[0]) for k in (1, 2)]
+caxs = [fig.add_subplot(gs[1, k]) for k in range(3)]
+caxs[1].axis("off")
 
 
 def deco(ax, scale_km=1.0):
@@ -448,22 +456,23 @@ def deco(ax, scale_km=1.0):
     ax.set_xlim(x0, x1)
     ax.set_ylim(y0, y1)
     ax.set_aspect("equal")
-    ax.set_xlabel("Easting (km), EPSG:7855")
-    ax.set_ylabel("Northing (km)")
+    ax.xaxis.set_major_locator(matplotlib.ticker.MultipleLocator(2000))
+    ax.yaxis.set_major_locator(matplotlib.ticker.MultipleLocator(2000))
+    if ax is not axs[0]:
+        ax.tick_params(labelleft=False)
     ax.xaxis.set_major_formatter(lambda v, _: f"{v / 1000:.0f}")
     ax.yaxis.set_major_formatter(lambda v, _: f"{v / 1000:.0f}")
-    ax.tick_params(labelsize=7)
     bx, by = x0 + 0.06 * (x1 - x0), y0 + 0.05 * (y1 - y0)
     ax.plot([bx, bx + scale_km * 1000], [by, by], color="k", lw=2.5, solid_capstyle="butt")
     ax.text(bx + scale_km * 500, by + 0.012 * (y1 - y0), f"{scale_km:g} km", ha="center",
-            fontsize=7)  # fmt: skip
+            fontsize=st.FS_NOTE)  # fmt: skip
     axx, ay = x1 - 0.07 * (x1 - x0), y1 - 0.2 * (y1 - y0)
     ax.annotate(
         "N",
         (axx, ay + 0.12 * (y1 - y0)),
         (axx, ay),
         ha="center",
-        fontsize=8,
+        fontsize=st.FS_NOTE,
         fontweight="bold",
         arrowprops=dict(arrowstyle="-|>", color="k", lw=1.2),
     )
@@ -471,8 +480,8 @@ def deco(ax, scale_km=1.0):
 
 def mark_ref(ax):
     """Reference pixel marker."""
-    ax.plot(rx7[0], ry7[0], marker="*", ms=12, mfc="yellow", mec="k", mew=0.9, ls="none",
-            zorder=6, label="reference pixel")  # fmt: skip
+    ax.plot(rx7[0], ry7[0], marker="*", ms=9, mfc="yellow", mec="k", mew=0.7, ls="none",
+            zorder=6)  # fmt: skip
 
 
 xc = XMIN + (np.arange(NC) + 0.5) * CELL
@@ -484,10 +493,10 @@ ax.contour(xc, yc, np.where(VALID, S7V, np.nan), levels=[-T_MAIN, T_MAIN], color
            linewidths=0.6)  # fmt: skip
 deco(ax)
 mark_ref(ax)
-ax.legend(loc="lower right", fontsize=7)
-fig.colorbar(im, ax=ax, shrink=0.75, extend="both",
-             label="LOS velocity (mm/yr), + toward satellite")  # fmt: skip
-ax.set_title(f"(a) desc c0 velocity (as F3); contours at ±{T_MAIN:g} mm/yr", fontsize=8)
+fig.colorbar(im, cax=caxs[0], orientation="horizontal", extend="both",
+             label="LOS velocity (mm/yr)")  # fmt: skip
+st.panel_title(ax, "a", f"velocity\n±{T_MAIN:g} mm/yr contours")
+ax.set_ylabel("Northing (km, EPSG:7855)")
 
 ax = axs[1]
 pal = ["#d9d9d9", "#b2182b", "#2166ac", "#ffffff"]  # indeterminate, toward (+), away (-), fragment
@@ -501,44 +510,28 @@ for d in INFO:
     rr, cc = np.where(d["mask"])
     if d["mask"].sum() >= 40:
         ax.text(XMIN + (cc.mean() + 0.5) * CELL, YMIN + (NR - rr.mean() - 0.5) * CELL, d["name"],
-                fontsize=7, ha="center", va="center", fontweight="bold",
+                fontsize=st.FS_NOTE, ha="center", va="center", fontweight="bold",
                 bbox=dict(fc="white", ec="none", alpha=0.7, pad=0.8))  # fmt: skip
 deco(ax)
 mark_ref(ax)
 cl = main["classes"]
-ax.set_title(
-    f"(b) classes at T = ±{T_MAIN:g} mm/yr (min {MIN_CELLS} cells)\n"
-    f"toward {cl['toward']['pct_of_valid']:.1f}%, away {cl['away']['pct_of_valid']:.1f}%, "
-    f"indeterminate {cl['indeterminate']['pct_of_valid']:.1f}% of {n_valid} cells",
-    fontsize=8,
-)
+st.panel_title(ax, "b", f"classes\nT = ±{T_MAIN:g} mm/yr")
 from matplotlib.patches import Patch  # noqa: E402
 
-ax.legend(handles=[Patch(fc=pal[1], label="toward satellite (v > +T)"),
-                   Patch(fc=pal[2], label="away from satellite (v < −T)"),
-                   Patch(fc=pal[0], label="indeterminate (|v| ≤ T)")],
-          loc="lower right", fontsize=6.5)  # fmt: skip
+caxs[1].legend(handles=[Patch(fc=pal[1], label=f"toward {cl['toward']['pct_of_valid']:.1f}%"),
+                   Patch(fc=pal[2], label=f"away {cl['away']['pct_of_valid']:.1f}%"),
+                   Patch(fc=pal[0], label=f"indeterminate {cl['indeterminate']['pct_of_valid']:.1f}%")],  # noqa: E501
+          loc="center", fontsize=st.FS_LEGEND, frameon=False,
+          handlelength=1.0, labelspacing=0.2)  # fmt: skip
 
 ax = axs[2]
 im2 = ax.imshow(np.ma.masked_where(~VALID, KEEPF[T_MAIN]), extent=ext, cmap="viridis", vmin=0.5,
                 vmax=1, interpolation="nearest")  # fmt: skip
 deco(ax)
 mark_ref(ax)
-fig.colorbar(im2, ax=ax, shrink=0.75, label="share of variants keeping the class")
+fig.colorbar(im2, cax=caxs[2], orientation="horizontal", label="share keeping class")
 so = stab[f"T{T_MAIN:g}"]
-ax.set_title(
-    f"(c) class stability, {so['n_variants']} pair-drop/thinning variants\n"
-    f"median {100 * so['overall']['share_cells_class_changed']['median']:.1f}% of cells change "
-    f"class (max {100 * so['overall']['share_cells_class_changed']['max']:.1f}%)",
-    fontsize=8,
-)
-fig.suptitle(
-    "F10  Descriptive regionalisation of desc c0 (2016-01..2019-12) relative LOS motion; "
-    "100 m grid, EPSG:7855; relative to the reference pixel; "
-    "sign verified vs LiCSAR convention (desc o45); partial coverage; no geophysical claims",
-    fontsize=8,
-)
-for ext_ in ("pdf", "png"):
-    fig.savefig(FIG / f"F10_desc_c0_regions.{ext_}", dpi=300, bbox_inches="tight")
+st.panel_title(ax, "c", "class stability\n(share of variants)")
+st.save(fig, FIG, "F10_desc_c0_regions")
 plt.close(fig)
 print(json.dumps(dict(validation=val, main=main["classes"], stab=so["overall"]), indent=1))

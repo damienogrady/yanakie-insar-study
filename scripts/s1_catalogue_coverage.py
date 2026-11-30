@@ -9,6 +9,7 @@ import datetime as dt
 import json
 import time
 from collections import defaultdict
+from pathlib import Path
 
 import numpy as np
 import requests
@@ -172,12 +173,16 @@ def plot(a):
     import matplotlib
 
     matplotlib.use("Agg")
+    import fig_style as st
     import matplotlib.pyplot as plt
 
+    st.apply()
     raw = json.load(open(a.raw))
     cols = {"A": "#0072B2", "B": "#E69F00", "C": "#009E73", "D": "#CC79A7", None: "#999999"}
     sites = list(raw["sites"])
-    fig, axs = plt.subplots(2, len(sites), figsize=(15, 7.5))
+    fig, axs = plt.subplots(
+        3, len(sites), figsize=(st.W, 6.4), layout="constrained", height_ratios=[1, 1, 0.42]
+    )
     for j, site in enumerate(sites):
         prods = raw["sites"][site]["products"]
         # dedupe to dates per (platform, direction, relorbit)
@@ -221,11 +226,10 @@ def plot(a):
                 )
                 bottom += vals
         ax.axvline(years.index("2021") + 0.5 if "2021" in years else 0, color="k", ls=":", lw=1)
-        ax.set_xticks(x, years, rotation=60)
-        ax.set_ylabel("acquisition dates per year, all relative orbits (count)")
-        ax.set_title(f"{site}  bbox {raw['sites'][site]['bbox']}", fontsize=9)
+        ax.set_xticks(x[::2], years[::2], rotation=90)
         if j == 0:
-            ax.legend(fontsize=7)
+            ax.set_ylabel("dates per year (count)")
+        st.panel_title(ax, "abc"[j], site)
         ax2 = axs[1, j]
         per = defaultdict(set)
         for k in seen:
@@ -240,18 +244,28 @@ def plot(a):
                     lw=1.3,
                     label=f"{'asc' if di[0] == 'A' else 'desc'} o{ro} (n={len(ds)})",
                 )
-        ax2.set_xlabel("interval between consecutive acquisitions, same orbit [days]")
-        ax2.set_ylabel("count")
+        ax2.set_xlabel("revisit interval (days)")
+        if j == 0:
+            ax2.set_ylabel("count")
+        st.panel_title(ax2, "def"[j], site)
         ax2.set_xlim(0, 60)
-        ax2.legend(fontsize=7)
-    fig.suptitle(
-        "Sentinel-1 IW SLC acquisition availability from CDSE catalogue metadata (AOI-intersecting products; not coherence). "  # noqa: E501
-        "Dotted line: end of 2021 (S1B loss, Dec 2021)",
-        fontsize=9,
-    )
-    fig.tight_layout()
-    fig.savefig(a.out + ".pdf")
-    fig.savefig(a.out + ".png", dpi=300)
+        axs[2, j].axis("off")
+        axs[2, j].legend(
+            *ax2.get_legend_handles_labels(),
+            loc="upper center",
+            fontsize=st.FS_LEGEND,
+            frameon=False,
+            handlelength=1.2,
+            labelspacing=0.2,
+        )
+    h, lab = [], []
+    for ax in axs[0]:
+        for hh, ll in zip(*ax.get_legend_handles_labels(), strict=True):
+            if ll not in lab:
+                h.append(hh)
+                lab.append(ll)
+    fig.legend(h, lab, loc="outside lower center", ncol=4, fontsize=st.FS_LEGEND)
+    st.save(fig, Path(a.out).parent, Path(a.out).name)
 
 
 def main():

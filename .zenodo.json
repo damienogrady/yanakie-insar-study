@@ -6,23 +6,38 @@
     {
       "name": "O'Grady, Damien",
       "orcid": "0000-0002-2355-2305",
-      "affiliation": "NGIS, Australia"
+      "affiliation": "NGIS, Level 22, 120 Spencer Street, Melbourne, VIC 3000, Australia"
     }
   ],
   "version": "1.0.1",
   "license": "MIT",
   "access_right": "open",
   "language": "eng",
-  "keywords": ["InSAR", "Sentinel-1", "SBAS", "MintPy", "openEO", "Victoria", "Australia"],
+  "keywords": [
+    "InSAR",
+    "Sentinel-1",
+    "SBAS",
+    "MintPy",
+    "openEO",
+    "Victoria",
+    "Australia"
+  ],
   "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24670297",
+      "relation": "isSupplementedBy",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.5281/zenodo.24669104",
+      "relation": "requires",
+      "scheme": "doi",
+      "resource_type": "software"
+    },
     {
       "identifier": "https://github.com/damienogrady/yanakie-insar-study",
       "relation": "isSupplementedBy",
-      "scheme": "url"
-    },
-    {
-      "identifier": "https://github.com/damienogrady/insar-geodesy-core/tree/v1.0.1",
-      "relation": "requires",
       "scheme": "url"
     }
   ],

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below, and the associated paper once published."
 title: "yanakie-insar-study: Sentinel-1 relative LOS motion processing for the Yanakie isthmus"
 type: software
-version: "1.0.0"
+version: "1.0.1"
 license: MIT
 repository-code: "https://github.com/damienogrady/yanakie-insar-study"
 authors:
@@ -10,12 +10,17 @@ authors:
     given-names: "Damien"
     orcid: "https://orcid.org/0000-0002-2355-2305"
     affiliation: "NGIS, Level 22, 120 Spencer Street, Melbourne, VIC 3000, Australia"
-    doi: "https://doi.org/10.5281/zenodo.24669187"
+doi: "10.5281/zenodo.24669187"  # Zenodo concept DOI (all versions; resolves to the latest)
 # TODO(owner): after the paper is accepted, add a preferred-citation block for the article.
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24670297"
+    description: "Derived-data package (companion dataset, CC-BY 4.0)"
 references:
   - type: software
     title: "insar-geodesy-core"
     version: "0.1.0"
+    doi: "10.5281/zenodo.24669104"  # concept DOI (all versions)
     repository-code: "https://github.com/damienogrady/insar-geodesy-core"
     authors:
       - family-names: "O'Grady"
