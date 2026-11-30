@@ -10,7 +10,7 @@ authors:
     given-names: "Damien"
     orcid: "https://orcid.org/0000-0002-2355-2305"
     affiliation: "NGIS, Level 22, 120 Spencer Street, Melbourne, VIC 3000, Australia"
-# TODO(owner): after the Zenodo release is published, add:  doi: "10.5281/zenodo.XXXXXXX"
+    doi: "https://doi.org/10.5281/zenodo.24669187"
 # TODO(owner): after the paper is accepted, add a preferred-citation block for the article.
 references:
   - type: software
