@@ -1,0 +1,16 @@
+window_id: stradbroke_secondary
+description: Secondary discovery AOI (Stradbroke / Holey Plains), descending LOS only until its own inventory is staged.
+kind: los_timeseries
+priority: 9
+aoi:
+  name: stradbroke_holey
+  bbox: [146.35, -38.55, 146.90, -38.30]
+  status: provisional
+  note: "Inventory search box; reported separately from Yanakie."
+stacks:
+  - stack_id: stradbroke-desc-o45
+    direction: DESCENDING
+    relative_orbit: 45
+    satellites: [S1A, S1D]
+    start: 2015-01-01
+    end: 2026-12-31

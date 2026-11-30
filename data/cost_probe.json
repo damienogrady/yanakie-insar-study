@@ -1,0 +1,47 @@
+{
+ "args": {
+  "InSAR_pairs": [
+   [
+    "2019-08-07",
+    "2019-08-19"
+   ]
+  ],
+  "burst_id": 95823,
+  "sub_swath": "IW2",
+  "polarization": "VV",
+  "n_rg_looks": 4,
+  "n_az_looks": 1
+ },
+ "estimate": null,
+ "estimate_error": "OpenEoApiError: [501] FeatureUnsupported: Feature not supported. (ref: r-2611242339064f59818000806d4e5be0)",
+ "status": "finished",
+ "wall_s": 885,
+ "usage": {
+  "cpu": {
+   "unit": "cpu-seconds",
+   "value": 3072.7799999999997
+  },
+  "duration": {
+   "unit": "seconds",
+   "value": 878
+  },
+  "max_executor_memory": {
+   "unit": "gb",
+   "value": 1.6462974548339844
+  },
+  "memory": {
+   "unit": "mb-seconds",
+   "value": 17927040
+  },
+  "memory_requested": {
+   "unit": "mb-seconds",
+   "value": 12349440
+  },
+  "network_received": {
+   "unit": "b",
+   "value": 2792425
+  }
+ },
+ "costs": 10,
+ "credits_used": 10
+}

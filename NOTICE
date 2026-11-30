@@ -1,0 +1,19 @@
+Third-party code included in this repository
+
+src/yanakie/vendor/etherington2020/discreteNaturalNeighbourInterpolation.py
+  Etherington, T.R. (2020) PeerJ Computer Science 6:e282, doi:10.7717/peerj-cs.282
+  Copyright (c) 2020 Landcare Research New Zealand Ltd. MIT licence, retained in
+  src/yanakie/vendor/etherington2020/LICENSE.txt. Vendored unmodified (hash in PROVENANCE.md).
+
+Optional runtime dependencies not distributed here: MintPy and PyAPS3 (GPL-3.0-or-later),
+snaphu (see its own licence). Obtain them from their upstream projects.
+
+Data acknowledgement: Contains modified Copernicus Sentinel data 2016-2022, 2025.
+The results contain modified Copernicus Climate Change Service information 2025. Neither the
+European Commission nor ECMWF is responsible for any use that may be made of the Copernicus
+information or data it contains.
+
+Bundled data: data/f1_context.json contains place coordinates from the OpenStreetMap Nominatim geocoder
+(c) OpenStreetMap contributors, ODbL 1.0 (orientation labels for Figure 1 only).
+Derived-data package (separate Zenodo record, CC BY 4.0) also contains GNSS time series from the Nevada
+Geodetic Laboratory (.tenv3, used by F1); acknowledge NGL (Blewitt et al., 2018) when reusing.

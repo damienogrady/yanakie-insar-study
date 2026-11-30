@@ -1,0 +1,47 @@
+# Literature-derived numbers allowed in the report. Each must match the Vault notes file
+# (InSAR/latrobe-insar-literature-notes.md) and carry a source. DESIGN-00 §8.4 / DESIGN-A §6.6.
+- key: ng2015.yanakie_subsidence_los
+  value: -25
+  unit: mm/yr
+  qualifier: "exceeds (more negative than); LOS, ascending ALOS L-band, 2007-2011"
+  source: "Ng, Ge & Li (2015) RSE 159:86-101, Area E; notes file 'Ng, Ge & Li (2015)' Area E bullet"
+  kind: literature
+- key: ng2015.prom_uplift
+  value: 20
+  unit: mm/yr
+  qualifier: "up to; Wilsons Promontory, ascending ALOS L-band"
+  source: "Ng, Ge & Li (2015) Area E; notes file Area E bullet"
+  kind: literature
+- key: ng2015.stradbroke_subsidence
+  value: -15
+  unit: mm/yr
+  qualifier: "exceeds; plantation-conversion zones"
+  source: "Ng, Ge & Li (2015) Area D; notes file Area D bullet"
+  kind: literature
+- key: ng2015.alos_epoch
+  value: "Dec 2006 - Feb 2011"
+  unit: ""
+  source: "Ng, Ge & Li (2015) Sect. 3.1; notes file Data (Section 3.1)"
+  kind: literature
+- key: ng2015.alos_incidence
+  value: 38.7
+  unit: deg
+  source: "Ng, Ge & Li (2015) Sect. 3.1; notes file Data (Section 3.1)"
+  kind: literature
+- key: johnston2021.coastal_vlm_mean
+  value: -6
+  unit: mm/yr
+  qualifier: "approximately; coastal VLM 2015-2018, further east than Yanakie"
+  source: "Johnston, Filmer & Fuhrmann (2021) J. Geodesy 95:115; notes file 'Cross-paper insights' 1"
+  kind: literature
+- key: ng2015.coast_status
+  value: "stable (2007-2011)"
+  unit: ""
+  source: "Ng, Ge & Li (2015) Area A; notes file Area A bullet"
+  kind: literature
+- key: s1.c_band_noise_class
+  value: 2.5
+  unit: mm/yr
+  qualifier: "stable-background scatter target (design expectation, not a measured result)"
+  source: "DESIGN-A 4.4 (stable-background scatter ~2.5 mm/yr class)"
+  kind: literature

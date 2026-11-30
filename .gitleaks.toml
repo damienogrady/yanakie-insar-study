@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "literature_values.yaml 'key:' fields are citation keys, not secrets"
+paths = ['''data/literature_values\.yaml''']

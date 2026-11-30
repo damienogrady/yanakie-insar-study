@@ -1,0 +1,38 @@
+{
+ "desc_decade/yanakie-desc-o45": {
+  "n": 229,
+  "online": 229,
+  "offline": 0,
+  "unknown": 0
+ },
+ "dual_2019_2021/yanakie-asc-o126-s1b": {
+  "n": 50,
+  "online": 50,
+  "offline": 0,
+  "unknown": 0
+ },
+ "dual_2019_2021/yanakie-desc-o45-s1a": {
+  "n": 43,
+  "online": 43,
+  "offline": 0,
+  "unknown": 0
+ },
+ "dual_2025_present/yanakie-asc-o126-s1cd": {
+  "n": 25,
+  "online": 25,
+  "offline": 0,
+  "unknown": 0
+ },
+ "dual_2025_present/yanakie-desc-o45-s1ad": {
+  "n": 22,
+  "online": 22,
+  "offline": 0,
+  "unknown": 0
+ },
+ "stradbroke_secondary/stradbroke-desc-o45": {
+  "n": 514,
+  "online": 514,
+  "offline": 0,
+  "unknown": 0
+ }
+}

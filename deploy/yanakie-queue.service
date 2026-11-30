@@ -1,0 +1,17 @@
+[Unit]
+Description=Yanakie InSAR openEO queue (P1 -> P2 -> P3)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/yanakie-insar-study
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/bash deploy/vm_queue.sh
+EnvironmentFile=-%h/.config/insar/alerts.env
+Restart=on-failure
+RestartPreventExitStatus=2 3 6 7
+RestartSec=300
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,30 @@
+{
+  "title": "yanakie-insar-study: Sentinel-1 relative LOS motion processing for the Yanakie isthmus",
+  "upload_type": "software",
+  "description": "<p>Code for the gated Sentinel-1 InSAR time-series and gridding workflow used in the paper on ground motion at Yanakie, Gippsland, Victoria, Australia (submitted to Advances in Space Research). The pipeline catalogues and quality-screens openEO/CDSE interferogram pairs, recovers georeferencing and per-pixel geometry, runs SBAS inversion (MintPy), applies ERA5 tropospheric correction, gates points and grids the results. All velocities are relative line-of-sight motion.</p><p>Derived data (S6 points, S7 grids, QA tables, figure numbers) are in a companion dataset; the geodesy library is archived separately as insar-geodesy-core.</p>",
+  "creators": [
+    {
+      "name": "O'Grady, Damien",
+      "orcid": "0000-0002-2355-2305",
+      "affiliation": "NGIS, Australia"
+    }
+  ],
+  "version": "1.0.0",
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": ["InSAR", "Sentinel-1", "SBAS", "MintPy", "openEO", "Victoria", "Australia"],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/damienogrady/yanakie-insar-study",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/damienogrady/insar-geodesy-core/tree/v0.1.0",
+      "relation": "requires",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Contains modified Copernicus Sentinel data 2016-2022, 2025 and modified Copernicus Climate Change Service information 2025."
+}

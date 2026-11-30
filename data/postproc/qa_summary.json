@@ -1,0 +1,139 @@
+{
+ "by_stack": {
+  "desc_decade/yanakie-desc-o45": {
+   "borders_exceeding": {
+    "0": 291
+   },
+   "exclude": 12,
+   "footprint_excess_nodata_min_median_max": [
+    0.0,
+    0.0,
+    0.002
+   ],
+   "frame_literal_nodata_gt_0.4": 291,
+   "mean_coh_aoi_min_median_max": [
+    0.293,
+    0.336,
+    0.452
+   ],
+   "nodata_aoi_min_median_max": [
+    0.49,
+    0.491,
+    0.491
+   ],
+   "not_assessed": 0,
+   "pass": 279,
+   "reasons": {
+    "mean_coherence": 12
+   }
+  },
+  "dual_2019_2021/yanakie-asc-o126-s1b": {
+   "borders_exceeding": {
+    "0": 87
+   },
+   "exclude": 0,
+   "footprint_excess_nodata_min_median_max": [
+    0.0,
+    0.001,
+    0.03
+   ],
+   "frame_literal_nodata_gt_0.4": 87,
+   "mean_coh_aoi_min_median_max": [
+    0.305,
+    0.328,
+    0.42
+   ],
+   "nodata_aoi_min_median_max": [
+    0.621,
+    0.625,
+    0.628
+   ],
+   "not_assessed": 0,
+   "pass": 87,
+   "reasons": {}
+  },
+  "dual_2019_2021/yanakie-desc-o45-s1a": {
+   "borders_exceeding": {
+    "0": 75
+   },
+   "exclude": 9,
+   "footprint_excess_nodata_min_median_max": [
+    0.0,
+    0.0,
+    0.001
+   ],
+   "frame_literal_nodata_gt_0.4": 75,
+   "mean_coh_aoi_min_median_max": [
+    0.291,
+    0.322,
+    0.41
+   ],
+   "nodata_aoi_min_median_max": [
+    0.49,
+    0.49,
+    0.491
+   ],
+   "not_assessed": 0,
+   "pass": 66,
+   "reasons": {
+    "mean_coherence": 9
+   }
+  },
+  "dual_2025_present/yanakie-asc-o126-s1cd": {
+   "borders_exceeding": {
+    "0": 42
+   },
+   "exclude": 0,
+   "footprint_excess_nodata_min_median_max": [
+    0.0,
+    0.001,
+    0.028
+   ],
+   "frame_literal_nodata_gt_0.4": 42,
+   "mean_coh_aoi_min_median_max": [
+    0.309,
+    0.338,
+    0.672
+   ],
+   "nodata_aoi_min_median_max": [
+    0.621,
+    0.624,
+    0.626
+   ],
+   "not_assessed": 0,
+   "pass": 42,
+   "reasons": {}
+  },
+  "dual_2025_present/yanakie-desc-o45-s1ad": {
+   "borders_exceeding": {
+    "0": 32
+   },
+   "exclude": 2,
+   "footprint_excess_nodata_min_median_max": [
+    0.0,
+    0.0,
+    0.002
+   ],
+   "frame_literal_nodata_gt_0.4": 32,
+   "mean_coh_aoi_min_median_max": [
+    0.298,
+    0.334,
+    0.422
+   ],
+   "nodata_aoi_min_median_max": [
+    0.49,
+    0.491,
+    0.491
+   ],
+   "not_assessed": 0,
+   "pass": 30,
+   "reasons": {
+    "mean_coherence": 2
+   }
+  }
+ },
+ "totals": {
+  "exclude": 23,
+  "pass": 504
+ }
+}

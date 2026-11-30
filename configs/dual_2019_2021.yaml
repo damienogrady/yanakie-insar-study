@@ -1,0 +1,37 @@
+window_id: dual_2019_2021
+description: 2D window, S1B ascending orbit 126 + S1A descending orbit 45 (Aug 2019 - Dec 2021).
+kind: dual_geometry
+priority: 2
+aoi:
+  name: yanakie_prom
+  bbox: [146.15, -38.97, 146.27, -38.79]
+  status: confirmed
+  note: "Area-E box (~10x20 km, Yanakie-Prom isthmus), owner-confirmed 2026-11-25; see BUILD-LOG."
+stacks:
+  - stack_id: yanakie-asc-o126-s1b
+    direction: ASCENDING
+    relative_orbit: 126
+    satellites: [S1B]
+    start: 2019-08-01
+    end: 2021-12-31
+    burst_id: 270396
+    sub_swath: IW3
+    heading_deg: 346.392
+    incidence_deg: 44.295
+    geometry_source: slc_annotation
+    geometry_provenance: "data/geometry_measured.json#dual_2019_2021/yanakie-asc-o126-s1b"
+  - stack_id: yanakie-desc-o45-s1a
+    direction: DESCENDING
+    relative_orbit: 45
+    satellites: [S1A]
+    start: 2019-08-01
+    end: 2021-12-31
+    burst_id: 95822
+    sub_swath: IW2
+    heading_deg: 193.608
+    incidence_deg: 39.621
+    geometry_source: slc_annotation
+    geometry_provenance: "data/geometry_measured.json#dual_2019_2021/yanakie-desc-o45-s1a"
+pairs:
+  nearest_neighbours: 2
+  max_temporal_baseline_days: 36

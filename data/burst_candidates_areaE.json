@@ -1,0 +1,90 @@
+{
+ "source": "https://catalogue.dataspace.copernicus.eu/odata/v1/Bursts",
+ "dates": [
+  "2019-08-01T00:00:00.000Z",
+  "2019-08-31T00:00:00.000Z"
+ ],
+ "bbox": [
+  146.15,
+  -38.97,
+  146.27,
+  -38.79
+ ],
+ "points": [
+  [
+   146.15,
+   -38.97
+  ],
+  [
+   146.27,
+   -38.97
+  ],
+  [
+   146.15,
+   -38.79
+  ],
+  [
+   146.27,
+   -38.79
+  ],
+  [
+   146.21,
+   -38.879999999999995
+  ]
+ ],
+ "bursts": [
+  {
+   "direction": "ASCENDING",
+   "relative_orbit": 126,
+   "burst_id": 270395,
+   "sub_swath": "IW3",
+   "covers_points": [
+    "146.15,-38.97",
+    "146.21,-38.879999999999995",
+    "146.27,-38.97"
+   ]
+  },
+  {
+   "direction": "ASCENDING",
+   "relative_orbit": 126,
+   "burst_id": 270396,
+   "sub_swath": "IW3",
+   "covers_points": [
+    "146.15,-38.79",
+    "146.21,-38.879999999999995",
+    "146.27,-38.79"
+   ]
+  },
+  {
+   "direction": "DESCENDING",
+   "relative_orbit": 45,
+   "burst_id": 95821,
+   "sub_swath": "IW2",
+   "covers_points": [
+    "146.27,-38.79"
+   ]
+  },
+  {
+   "direction": "DESCENDING",
+   "relative_orbit": 45,
+   "burst_id": 95822,
+   "sub_swath": "IW2",
+   "covers_points": [
+    "146.15,-38.79",
+    "146.21,-38.879999999999995",
+    "146.27,-38.79",
+    "146.27,-38.97"
+   ]
+  },
+  {
+   "direction": "DESCENDING",
+   "relative_orbit": 45,
+   "burst_id": 95823,
+   "sub_swath": "IW2",
+   "covers_points": [
+    "146.15,-38.97",
+    "146.27,-38.97"
+   ]
+  }
+ ]
+}

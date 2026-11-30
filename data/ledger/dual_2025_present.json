@@ -1,0 +1,2370 @@
+{
+ "yanakie-asc-o126-s1cd|2025-07-18|2025-08-11": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 833,
+  "pu": 9,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2664.75
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 813
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6978187561035156
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 15418980
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 12042240
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2748292
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2025-07-18|2025-08-23": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 650,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2070.5699999999997
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 632
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6512260437011719
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 12361860
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 8908800
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2056975
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2025-08-11|2025-08-23": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 593,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1962.48
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 577
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6610794067382812
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 11500800
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 8048640
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1917341
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2025-08-11|2025-09-04": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 573,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1848.4499999999998
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 565
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6627120971679688
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 10853040
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 8048640
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1913150
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2025-08-23|2025-09-04": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 577,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1962.48
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 553
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6388587951660156
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 11500800
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 7188480
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1917462
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2025-08-23|2025-09-16": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 577,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1818.4499999999998
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 554
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6383514404296875
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 10576560
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 7741440
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1876781
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2025-09-04|2025-09-16": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 718,
+  "pu": 8,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2328.6
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 700
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6657981872558594
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 13262400
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 10321920
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2328875
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2025-09-04|2025-09-28": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 594,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1818.4499999999998
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 571
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6524734497070312
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 10576560
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 7741440
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1922893
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2025-09-16|2025-09-28": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 815,
+  "pu": 9,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2814.7200000000003
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 794
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6676902770996094
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 16472880
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 10629120
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2576229
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-05-02|2026-05-15": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 728,
+  "pu": 9,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2502.6300000000006
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 723
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6630058288574219
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 14463120
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 10321920
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2304907
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-05-02|2026-05-26": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 1013,
+  "pu": 10,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 3078.84
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 1002
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6507186889648438
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 18874080
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 14069760
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 3111634
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-05-15|2026-05-26": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 994,
+  "pu": 10,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2868.9
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 990
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6608352661132812
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 17640000
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 14346240
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 3197850
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-05-15|2026-06-07": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 657,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2016.5099999999998
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 652
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.5332489013671875
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 12281520
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 8908800
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2145509
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-05-26|2026-06-07": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 632,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1926.5099999999998
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 605
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6474075317382812
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 11452080
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 8601600
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2012642
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-05-26|2026-06-08": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 567,
+  "pu": 6,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1704.48
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 550
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6569862365722656
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 9944160
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 7741440
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1800896
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-06-07|2026-06-08": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 572,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1794.48
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 553
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6444358825683594
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 10312800
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 7741440
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1872560
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-06-07|2026-06-20": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 555,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1914.48
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 546
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6385498046875
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 11193600
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 7188480
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1783400
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-06-08|2026-06-20": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 553,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1824.48
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 547
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6140708923339844
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 10364160
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 7772160
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1909596
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-06-08|2026-06-26": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 552,
+  "pu": 6,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1704.42
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 534
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.5887565612792969
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 9928800
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 7741440
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1875752
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-06-20|2026-06-26": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 594,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1962.48
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 571
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6664314270019531
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 11500800
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 7188480
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1883459
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-06-20|2026-07-08": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 598,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1962.48
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 578
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6487922668457031
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 11500800
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 8048640
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1985394
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-06-26|2026-07-08": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 557,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1788.4499999999998
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 542
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.665863037109375
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 10300080
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 7741440
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1902293
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-06-26|2026-08-01": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 552,
+  "pu": 6,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1710.4499999999998
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 539
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.5153312683105469
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 9716400
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 7188480
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1896305
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-07-08|2026-08-01": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 574,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1794.48
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 551
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.5507240295410156
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 10312800
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 7495680
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1821451
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-07-08|2026-08-13": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 553,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1818.4499999999998
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 548
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.5775146484375
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 10576560
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 7741440
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1813810
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-08-01|2026-08-13": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 575,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1818.45
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 562
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6420631408691406
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 10801680
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 8048640
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1776333
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-08-01|2026-08-25": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 575,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2076.51
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 571
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.65875244140625
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 12148560
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 8048640
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1886327
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-08-13|2026-08-25": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 578,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1788.4499999999998
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 557
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6585655212402344
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 10300080
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 7741440
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1937438
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-08-13|2026-09-06": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 579,
+  "pu": 6,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1758.4499999999998
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 560
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6488075256347656
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 10023600
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 7741440
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1960282
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-08-25|2026-09-06": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 577,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1818.4499999999998
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 562
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.4899063110351562
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 10576560
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 7741440
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1947763
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-08-25|2026-09-18": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 532,
+  "pu": 6,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1644.42
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 525
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6500778198242188
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 9375840
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 7741440
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1869839
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-09-06|2026-09-18": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 553,
+  "pu": 6,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1590.45
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 536
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.5517959594726562
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 9296400
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 7741440
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1810963
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-09-06|2026-09-30": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 575,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1848.4499999999998
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 560
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6653594970703125
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 10853040
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 7188480
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1793634
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-09-18|2026-09-30": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 577,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1848.4499999999998
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 559
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6456871032714844
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 10853040
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 7188480
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1788744
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-09-18|2026-10-12": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 577,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1818.4499999999998
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 569
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6581077575683594
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 10576560
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 7741440
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1927900
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-09-30|2026-10-12": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 596,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1872.48
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 589
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6596450805664062
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 10671360
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 8601600
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1971428
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-09-30|2026-10-24": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 908,
+  "pu": 9,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2958.84
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 895
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6664276123046875
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 17055060
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 12349440
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2842575
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-10-12|2026-10-24": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 596,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1962.48
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 593
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6550788879394531
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 11500800
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 8048640
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1980638
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-10-12|2026-11-05": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 781,
+  "pu": 9,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2346.66
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 762
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6643905639648438
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 13994400
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 11182080
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2474165
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-10-24|2026-11-05": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 668,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2160.54
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 664
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6485099792480469
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 12744960
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 8355840
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 1983127
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-10-24|2026-11-17": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 700,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2160.54
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 682
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6697845458984375
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 12519840
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 9461760
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2242347
+   }
+  }
+ },
+ "yanakie-asc-o126-s1cd|2026-11-05|2026-11-17": {
+  "status": "finished",
+  "burst_id": 270396,
+  "wall_s": 674,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2190.54
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 667
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6755447387695312
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 13139280
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 8908800
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2238931
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2025-07-18|2025-08-23": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 965,
+  "pu": 10,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 3189.7799999999997
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 957
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6755485534667969
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 18577440
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 13209600
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2816996
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2025-08-23|2025-09-04": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 896,
+  "pu": 10,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2961.7200000000003
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 887
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6640205383300781
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 17281920
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 12349440
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2635521
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2025-08-23|2025-09-16": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 892,
+  "pu": 10,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2922.78
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 874
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6742095947265625
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 17348400
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 12349440
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2765647
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2025-09-04|2025-09-16": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 845,
+  "pu": 9,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2754.7200000000003
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 832
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6598167419433594
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 16262880
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 11489280
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2747134
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2025-09-04|2025-09-28": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 972,
+  "pu": 10,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 3300.84
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 969
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6780586242675781
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 18997440
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 13793280
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 3085706
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2025-09-16|2025-09-28": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 623,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 1932.48
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 618
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6501312255859375
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 11224320
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 8601600
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2094629
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2025-09-16|2025-10-22": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 725,
+  "pu": 8,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2328.66
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 720
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6783485412597656
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 13620720
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 9768960
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2395621
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2025-09-28|2025-10-22": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 1367,
+  "pu": 14,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 4777.26
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 1357
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6673431396484375
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 27646080
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 18923520
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 4223420
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2025-12-09|2025-12-21": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 753,
+  "pu": 9,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2502.6300000000006
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 737
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6631050109863281
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 14463120
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 10321920
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2468833
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2026-06-26|2026-07-08": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 1228,
+  "pu": 12,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 4213.08
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 1208
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6674308776855469
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 24179520
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 17203200
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 3757722
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2026-06-26|2026-07-20": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 793,
+  "pu": 9,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2520.69
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 784
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6718940734863281
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 15195120
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 10629120
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2531164
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2026-07-08|2026-07-20": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 823,
+  "pu": 9,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2730.6900000000005
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 812
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6738357543945312
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 15758640
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 11182080
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2577003
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2026-07-08|2026-08-01": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 722,
+  "pu": 9,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2502.63
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 714
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6403160095214844
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 14688240
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 9768960
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2315043
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2026-07-20|2026-08-01": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 679,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2046.51
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 656
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6584815979003906
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 11872080
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 8601600
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2212423
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2026-07-20|2026-08-13": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 684,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2160.54
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 679
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6463279724121094
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 12519840
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 9461760
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2237509
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2026-08-01|2026-08-13": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 727,
+  "pu": 9,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2388.6
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 717
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6603660583496094
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 14040480
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 9768960
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2304289
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2026-08-01|2026-08-25": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 870,
+  "pu": 9,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2868.6900000000005
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 851
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6760635375976562
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 16895280
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 11489280
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2596594
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2026-08-13|2026-08-25": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 747,
+  "pu": 9,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2478.66
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 725
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.65802001953125
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 14199360
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 10321920
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 36553185
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2026-08-13|2026-09-06": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 728,
+  "pu": 9,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2388.6
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 710
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6624832153320312
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 14040480
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 9768960
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2231808
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2026-08-25|2026-09-06": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 700,
+  "pu": 9,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2340.6
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 681
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6682205200195312
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 13733280
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 9768960
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2145788
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2026-08-25|2026-09-18": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 803,
+  "pu": 9,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2616.7200000000003
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 798
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6637611389160156
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 15126240
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 11489280
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2632856
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2026-09-06|2026-09-18": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 660,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2070.54
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 648
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6478309631347656
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 12376320
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 8908800
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2141889
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2026-09-06|2026-09-30": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 744,
+  "pu": 9,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2502.63
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 730
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6670112609863281
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 14688240
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 9768960
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2324884
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2026-09-18|2026-09-30": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 854,
+  "pu": 9,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2844.7200000000003
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 841
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6544685363769531
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 16406400
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 11489280
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2684363
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2026-09-18|2026-10-12": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 703,
+  "pu": 8,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2358.6
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 701
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.644439697265625
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 13538880
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 9461760
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2211784
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2026-09-30|2026-10-12": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 829,
+  "pu": 9,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2754.7200000000003
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 824
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6676216125488281
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 15802080
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 12042240
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2660003
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2026-09-30|2026-10-24": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 666,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2160.54
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 662
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.66180419921875
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 12519840
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 9461760
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2247359
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2026-10-12|2026-10-24": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 686,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2184.5699999999997
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 678
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6588020324707031
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 13024080
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 8908800
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2169620
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2026-10-12|2026-11-05": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 686,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2184.5699999999997
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 681
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.647064208984375
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 13024080
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 8908800
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2211490
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2026-10-24|2026-11-05": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 679,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2160.54
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 657
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.6501274108886719
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 12519840
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 9461760
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2108184
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2026-10-24|2026-11-17": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 868,
+  "pu": 9,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2958.75
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 862
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.664154052734375
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 17054160
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 12042240
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2741486
+   }
+  }
+ },
+ "yanakie-desc-o45-s1ad|2026-11-05|2026-11-17": {
+  "status": "finished",
+  "burst_id": 95822,
+  "wall_s": 649,
+  "pu": 7,
+  "usage": {
+   "cpu": {
+    "unit": "cpu-seconds",
+    "value": 2211.5699999999997
+   },
+   "duration": {
+    "unit": "seconds",
+    "value": 641
+   },
+   "max_executor_memory": {
+    "unit": "gb",
+    "value": 1.65338134765625
+   },
+   "memory": {
+    "unit": "mb-seconds",
+    "value": 12722160
+   },
+   "memory_requested": {
+    "unit": "mb-seconds",
+    "value": 8908800
+   },
+   "network_received": {
+    "unit": "b",
+    "value": 2126482
+   }
+  }
+ }
+}
